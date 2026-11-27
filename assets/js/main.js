@@ -144,13 +144,23 @@
     if (f) f.remove();
     mapWrap.classList.remove('is-active');
   };
-  /* Enquanto o aviso está à vista, o fundo da página ganha a altura dele: sem isto, o aviso
-     tapava o rodapé (identificação da empresa e botão do Livro de Reclamações). */
-  var root = document.documentElement;
-  var medirBar = function () { if (bar && !bar.hidden) root.style.setProperty('--cookiebar-h', bar.offsetHeight + 'px'); };
-  var showBar = function () { if (bar) { bar.hidden = false; document.body.classList.add('tem-cookiebar'); medirBar(); requestAnimationFrame(function () { bar.classList.add('is-visible'); }); } };
-  var hideBar = function () { if (bar) { bar.classList.remove('is-visible'); document.body.classList.remove('tem-cookiebar'); root.style.removeProperty('--cookiebar-h'); setTimeout(function () { bar.hidden = true; }, 460); } };
-  window.addEventListener('resize', medirBar, { passive: true });
+  /* O aviso e o botão de subir saem de cena quando a última linha do rodapé (identificação da empresa e botão do
+     Livro de Reclamações) chega até eles: nunca a tapam, e a página acaba no rodapé, sem espaço vazio por baixo. */
+  var ultimaLinha = $('.footer__bottom');
+  var fimDoRodape = function () {
+    if (!ultimaLinha) return;
+    var r = ultimaLinha.getBoundingClientRect(), alto = window.innerHeight;
+    [bar, $('.to-top')].forEach(function (el) {
+      if (!el || el.hidden) return;
+      var q = el.getBoundingClientRect();
+      el.classList.toggle('no-fim', r.top < alto && r.bottom > q.top && r.left < q.right && r.right > q.left);
+    });
+  };
+  window.addEventListener('scroll', fimDoRodape, { passive: true });
+  window.addEventListener('resize', fimDoRodape);
+  if ('ResizeObserver' in window) new ResizeObserver(fimDoRodape).observe(document.body);
+  var showBar = function () { if (bar) { bar.hidden = false; fimDoRodape(); requestAnimationFrame(function () { bar.classList.add('is-visible'); }); } };
+  var hideBar = function () { if (bar) { bar.classList.remove('is-visible'); setTimeout(function () { bar.hidden = true; }, 460); } };
 
   var accept = function () { store.set('accepted'); loadMap(); hideBar(); };
   var reject = function () { store.set('rejected'); unloadMap(); hideBar(); };

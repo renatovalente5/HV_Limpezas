@@ -63,6 +63,9 @@ body{
   text-rendering:optimizeLegibility;
   overflow-x:hidden;
 }
+/* A página acaba na última linha do rodapé: nada de faixa nem espaço vazio por baixo dele. Nas páginas curtas o rodapé fica no fundo do ecrã e o espaço que sobra fica dentro da página. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body>main{flex:1 0 auto}
 img,svg,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
@@ -473,5 +476,6 @@ html.js .gallery:not(.is-open) .gallery__item:nth-child(n+9){display:none}
 .map-wrap.is-active .map-retirar{display:inline-flex}
 /* Tabela dos destinatários (4 colunas): sem a largura fixa da coluna de cabeçalho */
 .prose .destinatarios th{width:auto}
-/* Aviso de cookies à vista: o rodapé fica acima dele (o botão do Livro nunca fica tapado) */
-body.tem-cookiebar{padding-bottom:calc(var(--cookiebar-h,0px) + 2rem)}
+/* O aviso de cookies e o botão de subir saem de cena quando a última linha do rodapé chega até eles (main.js): o
+   botão do Livro nunca fica tapado e a página acaba no rodapé, sem espaço vazio por baixo */
+.cookiebar.no-fim,.to-top.no-fim{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
