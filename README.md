@@ -2,7 +2,8 @@
 
 Site institucional (brochura) da **HV Limpezas** — limpeza de vidros, fachadas, painéis solares, softwash, capoto, impermeabilização e higienização de estofos. Empresas e particulares. Mozelos, Santa Maria da Feira.
 
-Site estático (HTML/CSS/JS, sem build), alojado em **GitHub Pages**.
+Site estático (HTML/CSS/JS, sem build), alojado num **Worker da Cloudflare** só de ficheiros (`hv-limpezas-site`) desde
+14 dez 2026, publicado pelo `.github/workflows/publicar.yml` a cada push para `main` (já não no GitHub Pages).
 Produção: https://hvlimpezas.pt/
 
 ## Estrutura
