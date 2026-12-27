@@ -38,7 +38,7 @@ python3 -m http.server 8093
 ## ⚠️ A preencher antes da divulgação (dados do cliente)
 1. **Identificação legal** (footer de todas as páginas + `termos.html`): forma jurídica/denominação, NIF/NIPC — e, se for sociedade, conservatória + n.º de matrícula + capital social. Procurar por `class="ph"` e pelos comentários `PLACEHOLDER`.
 2. **Email** — confirmar a grafia exata de `limpezas_h.v@hotmail.com`.
-3. **Horário** — atualizar em `index.html` (secção contactos, comentário `PLACEHOLDER: confirmar horário`).
+3. **Horário** — segunda a sábado, como na ficha do Google (visto a 27 dez 2026).
 4. **Pin do mapa** — afinar as coordenadas em `index.html` (`#map data-map-src`) com o pin exato do Google.
 
 ## Cache-busting
